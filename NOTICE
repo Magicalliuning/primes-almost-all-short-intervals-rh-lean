@@ -1,0 +1,11 @@
+This repository contains original Lean 4 code by Magicalliuning (Apache-2.0) together with:
+
+1. Verbatim target statement `OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117.main`
+   from `lefttosolve2/open-math-agents`
+   (`statements/primes-in-almost-all-intervals-of-length-x-varepsilon-p-0117.lean`), Apache-2.0.
+2. Dependency on `AndrewVSutherland/schoenfeld-rh-lean`
+   commit `7c447f133be3fe12fde0f6129565858d851da0a2` (Apache-2.0, including vendored
+   `AlexKontorovich/PrimeNumberTheoremAnd` modules, Apache-2.0).
+3. Upstream Mathlib `RiemannHypothesis` proved unconditionally by `lsernau/grh-lean`
+   commit `72fead102f663d5c7a407964a13dc0cf9d977207` (`grh-compact/src/Main.lean`, Apache-2.0;
+   independently verified at https://math.mit.edu/~drew/shortgrh/).

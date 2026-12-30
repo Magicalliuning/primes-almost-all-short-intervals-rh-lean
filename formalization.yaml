@@ -1,0 +1,29 @@
+version: 1
+project:
+  name: "Primes in Almost All Intervals of Length x^ε via RH (Selberg 1943)"
+  description: >-
+    Lean 4 (v4.35.0, Mathlib 56a00585, SchoenfeldRH 7c447f13) proof of Selberg's 1943 theorem
+    reducing OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117.main
+    (lefttosolve2/open-math-agents) verbatim to Mathlib's RiemannHypothesis (proved unconditionally
+    by lsernau/grh-lean@72fead10, audited at https://math.mit.edu/~drew/shortgrh/).
+  license: Apache-2.0
+authors:
+  - name: "Magicalliuning"
+    github: "Magicalliuning"
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11N05"
+    - "11M26"
+related_formalizations:
+  - name: "AndrewVSutherland/schoenfeld-rh-lean"
+    url: "https://github.com/AndrewVSutherland/schoenfeld-rh-lean/commit/7c447f133be3fe12fde0f6129565858d851da0a2"
+    relationship: builds-on
+  - name: "lsernau/grh-lean (grh-compact)"
+    url: "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean"
+    relationship: builds-on
+automation:
+  methods:
+    - ai-assisted
+  notes: "Lean 4.35.0 proof verified with -DwarningAsError=true -DautoImplicit=false and #guard_msgs axiom audit."
