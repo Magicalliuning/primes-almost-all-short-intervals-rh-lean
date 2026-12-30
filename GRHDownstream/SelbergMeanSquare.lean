@@ -1,5 +1,7 @@
-import GRHDownstream.ExplicitReal
-import SchoenfeldRH.Lemmas.p4.DigammaAux
+module
+
+public import GRHDownstream.ExplicitReal
+public import SchoenfeldRH.Lemmas.p4.DigammaAux
 
 /-!
 # Selberg's Fejér-weighted L² mean-square bound for zero sums under RH
@@ -13,6 +15,9 @@ Main results:
 6. `selberg_mean_square_bound`: under RH,
    `∫_{U-1}^{U+1} (1 - |u - U|) ‖zeroOsc δ u‖² du ≤ C δ³ (log (1/δ))²` for `0 < δ ≤ 1/4`.
 -/
+
+@[expose] public section
+
 
 open Complex MeasureTheory Set Filter ArithmeticFunction
 open SchoenfeldRH SchoenfeldRH.Explicit

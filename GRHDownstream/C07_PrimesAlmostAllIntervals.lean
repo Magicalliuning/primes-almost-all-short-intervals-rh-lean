@@ -1,4 +1,6 @@
-import GRHDownstream.SelbergMeanSquare
+module
+
+public import GRHDownstream.SelbergMeanSquare
 
 /-!
 # Primes in almost all intervals of length `x^ε` under RH (OMA C07 / Selberg 1943)
@@ -18,6 +20,9 @@ theorem main :
 ```
 Here we prove `main_of_RH (hRH : RiemannHypothesis)` in pure Mathlib + `SchoenfeldRH`.
 -/
+
+public section
+
 
 open Complex MeasureTheory Set Filter ArithmeticFunction
 open SchoenfeldRH SchoenfeldRH.Explicit
@@ -190,6 +195,7 @@ private lemma properPPBlock_card_le {ε X : ℝ} (hε0 : 0 < ε) (hε1 : ε ≤ 
 
 /-! ### Part 3: Bounding zero-prime-power bad integers via Selberg's L² estimate -/
 
+set_option maxHeartbeats 400000 in
 private lemma zeroPPBlock_card_le (hRH : RiemannHypothesis) :
     ∃ C : ℝ, 0 < C ∧ ∀ {ε X : ℝ}, 0 < ε → ε ≤ 1 / 4 → 1024 ≤ X → 4 ≤ X ^ ε →
       ((zeroPPBlock ε X).card : ℝ)

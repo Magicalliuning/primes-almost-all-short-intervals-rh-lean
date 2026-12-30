@@ -1,29 +1,114 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
-  name: "Primes in Almost All Intervals of Length x^ε via RH (Selberg 1943)"
+  name: "Primes in Almost All Intervals of Length x^ε under RH (Selberg 1943)"
   description: >-
-    Lean 4 (v4.35.0, Mathlib 56a00585, SchoenfeldRH 7c447f13) proof of Selberg's 1943 theorem
-    reducing OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117.main
-    (lefttosolve2/open-math-agents) verbatim to Mathlib's RiemannHypothesis (proved unconditionally
-    by lsernau/grh-lean@72fead10, audited at https://math.mit.edu/~drew/shortgrh/).
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Lean 4 formalization of Selberg's 1943 theorem proving that under Mathlib's RiemannHypothesis,
+    for every ε > 0 the density of integers 1 ≤ x ≤ X for which the real interval (x, x + x^ε]
+    contains no prime tends to 0 as X → ∞. The proof extends the smoothed explicit formula at μ = 1
+    from SchoenfeldRH to real arguments, applies a multiplicative second difference Δ_λ whose weight
+    is supported on (t, λ² t), establishes local zero density from Hadamard's formula for ξ'/ξ(5/2 + it)
+    and the digamma series, proves a Fejér-weighted L² mean-square bound O(δ³ (log(1/δ))²), removes
+    proper prime-power hits, and concludes via Chebyshev on disjoint logarithmic intervals and dyadic
+    summation.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11N05"
     - "11M26"
+
+sources:
+  - title: "On the normal density of primes in small intervals, and the difference between consecutive primes"
+    authors:
+      - "Atle Selberg"
+    id: "Arch. Math. Naturvid. 47 (1943), no. 6, 87-105"
+    type: "paper"
+    location: "Theorem 1 (normal density of primes in short intervals under RH)"
+    relationship: "adapts"
+    note: >-
+      Selberg proved under RH that almost all intervals (x, x + Φ(x)] contain primes whenever
+      Φ(x) / (log x)^2 → ∞; here we establish the special case Φ(x) = x^ε for every ε > 0 via
+      a smoothed multiplicative second-difference explicit formula and Fejér L² mean square.
+  - title: "Primes in almost all intervals of length x^ε (Open Math Agents p-0117)"
+    id: "https://github.com/lefttosolve2/open-math-agents/blob/main/statements/primes-in-almost-all-intervals-of-length-x-varepsilon-p-0117.lean"
+    type: "other"
+    location: "OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117.main"
+    relationship: "formalizes"
+    note: >-
+      Target formal statement, explicitly parameterized by Mathlib's RiemannHypothesis here.
+
 related_formalizations:
-  - name: "AndrewVSutherland/schoenfeld-rh-lean"
-    url: "https://github.com/AndrewVSutherland/schoenfeld-rh-lean/commit/7c447f133be3fe12fde0f6129565858d851da0a2"
-    relationship: builds-on
-  - name: "lsernau/grh-lean (grh-compact)"
-    url: "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean"
-    relationship: builds-on
+  - id: "https://github.com/AndrewVSutherland/schoenfeld-rh-lean/commit/7c447f133be3fe12fde0f6129565858d851da0a2"
+    relationship: "builds-on"
+    note: >-
+      Reuses SchoenfeldRH's smoothed Perron kernel, Hadamard partial-fraction expansion of ξ'/ξ,
+      and digamma series in the Solution proof (not imported by ShortIntervalsChallenge).
+  - id: "https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean"
+    relationship: "builds-on"
+    note: >-
+      Mathlib's RiemannHypothesis is proved unconditionally by riemannHypothesis in lsernau/grh-lean
+      (independently audited at https://math.mit.edu/~drew/shortgrh/).
+
+status:
+  scope: >-
+    Proves OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117.main_of_RH
+    for every real ε > 0, conditioned explicitly on Mathlib's RiemannHypothesis, with zero sorry
+    in the proof development and zero custom axioms. Does not prove Selberg's sharper
+    Φ(x) / (log x)^2 → ∞ threshold or re-prove RH itself.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117.main_of_RH"
+      file: "GRHDownstream/C07_PrimesAlmostAllIntervals.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "Lean 4.35.0 proof verified with -DwarningAsError=true -DautoImplicit=false and #guard_msgs axiom audit."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization with Lean 4.35.0 kernel, lake comparator, NanoDa, and con-ron verification."
+  notes: "Human-directed specification, audit, and verification with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Matches the verbatim OMA p-0117 statement except that Mathlib's RiemannHypothesis is taken as
+    an explicit hypothesis rather than proved unconditionally in-repo.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator with NanoDa
+    and con-ron external kernels.
+
+alignment:
+  namespace: "OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117"
+  statements:
+    - source: "lefttosolve2/open-math-agents p-0117 (Selberg 1943)"
+      lean: "OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117.main_of_RH"
+      module: "ShortIntervalsChallenge"
+      status: "adapted"
+      note: "Exact OMA p-0117 statement parameterized explicitly by Mathlib's RiemannHypothesis."
+
+acknowledgements: >-
+  Built on Mathlib4 and AndrewVSutherland/schoenfeld-rh-lean (including vendored PrimeNumberTheoremAnd
+  modules); target statement from lefttosolve2/open-math-agents.

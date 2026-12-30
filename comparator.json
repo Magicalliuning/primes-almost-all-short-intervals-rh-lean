@@ -1,13 +1,13 @@
 {
-  "name": "primes-almost-all-short-intervals-rh-lean",
-  "toolchain": "leanprover/lean4:v4.35.0",
-  "target_module": "Audit",
-  "declarations": [
-    "Audit.main"
+  "challenge_module": "ShortIntervalsChallenge",
+  "solution_module": "ShortIntervalsSolution",
+  "theorem_names": [
+    "OMA.S_primes_in_almost_all_intervals_of_length_x_varepsilon_p_0117.main_of_RH"
   ],
-  "allowed_axioms": [
+  "definition_names": [],
+  "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ]
 }

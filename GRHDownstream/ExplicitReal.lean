@@ -1,5 +1,7 @@
-import SchoenfeldRH.Explicit.Formula
-import SchoenfeldRH.ZeroSum.Basic
+module
+
+public import SchoenfeldRH.Explicit.Formula
+public import SchoenfeldRH.ZeroSum.Basic
 
 /-!
 # Real-variable smoothed explicit formula at μ = 1 and multiplicative second difference
@@ -18,6 +20,9 @@ Under `Δ_λ`:
   `zeroCoeff λ ρ = λ (λ^(ρ+1) - 1) (λ^ρ - 1) / (ρ (ρ + 1))`.
 - The trivial zero sum is bounded by `8 / t`.
 -/
+
+@[expose] public section
+
 
 open Complex MeasureTheory Set Filter ArithmeticFunction
 open SchoenfeldRH SchoenfeldRH.Explicit

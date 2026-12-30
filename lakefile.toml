@@ -1,6 +1,6 @@
-name = "primes-almost-all-short-intervals-rh-lean"
+name = "primes_almost_all_short_intervals_rh_lean"
 version = "0.1.0"
-defaultTargets = ["GRHDownstream", "Audit"]
+defaultTargets = ["GRHDownstream", "ShortIntervalsChallenge", "ShortIntervalsSolution"]
 
 [leanOptions]
 autoImplicit = false
@@ -9,12 +9,12 @@ pp.unicode.fun = true
 
 [[require]]
 name = "mathlib"
-git = "https://github.com/leanprover-community/mathlib4.git"
+git = "https://github.com/leanprover-community/mathlib4"
 rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[require]]
 name = "SchoenfeldRH"
-git = "https://github.com/AndrewVSutherland/schoenfeld-rh-lean.git"
+git = "https://github.com/AndrewVSutherland/schoenfeld-rh-lean"
 rev = "7c447f133be3fe12fde0f6129565858d851da0a2"
 
 [[lean_lib]]
@@ -26,4 +26,9 @@ roots = [
 ]
 
 [[lean_lib]]
-name = "Audit"
+name = "ShortIntervalsChallenge"
+roots = ["ShortIntervalsChallenge"]
+
+[[lean_lib]]
+name = "ShortIntervalsSolution"
+roots = ["ShortIntervalsSolution"]
